@@ -36,6 +36,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    CarrierSettingsOverlayCommon \
     FrameworksResCommon \
     SettingsLibOverlayCommon \
     SettingsResCommon \
