@@ -68,7 +68,6 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     init.vendor.onebinary.rc \
     vendor.samsung.rilchip.qcom.rc \
-    vendor.samsung.rild.rc \
     init.vendor.rilcommon.rc \
     init.vendor.sensors.rc \
     ueventd.qcom.rc \
@@ -309,8 +308,8 @@ PRODUCT_COPY_FILES += \
 
 # RIL
 PRODUCT_PACKAGES += \
-    secril_config_svc \
-    sehradiomanager
+    android.hardware.radio-service.samsung \
+    secril_config_svc
 
 # Sensors
 PRODUCT_PACKAGES += \
