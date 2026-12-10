@@ -46,11 +46,28 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := kryo385
 
-# Kernel config
-TARGET_KERNEL_SOURCE        := kernel/samsung/sm7325
+# Kernel
+TARGET_KERNEL_SOURCE := kernel/samsung/sm7325-6.12
+TARGET_KERNEL_CONFIG := gki_defconfig
+TARGET_KERNEL_CONFIG_EXT := $(COMMON_PATH)/kernel/a52sxq-release.config
+TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
+ifneq ($(wildcard prebuilts/rust-toolchain/linux-x86/1.82.0/bin/rustc),)
+TARGET_KERNEL_RUST_VERSION := 1.82.0
+endif
+TARGET_KERNEL_EXT_MODULE_ROOT := $(COMMON_PATH)/kernel
+TARGET_KERNEL_EXT_MODULES := a52sxq
+
+A52SXQ_ACK_BASE := $(shell sed -n 's/^ACK_BASE=$${ACK_BASE:-\([0-9a-f]*\)}$$/\1/p' $(TARGET_KERNEL_SOURCE)/build.sh 2>/dev/null)
+ifneq ($(A52SXQ_ACK_BASE),)
+TARGET_KERNEL_ADDITIONAL_FLAGS += LOCALVERSION=-g$(A52SXQ_ACK_BASE)
+endif
+
+BOARD_CUSTOM_DTBIMG_MK := $(COMMON_PATH)/kernel/dtb.mk
+BOARD_CUSTOM_DTBOIMG_MK := $(COMMON_PATH)/kernel/dtbo.mk
 
 # Kernel flags
-BOARD_KERNEL_CMDLINE += console=null androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=0 loop.max_part=7 cgroup.memory=nokmem,nosocket firmware_class.path=/vendor/firmware_mnt/image pcie_ports=compat loop.max_part=7 iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1 printk.devkmsg=on
+BOARD_KERNEL_CMDLINE += console=null androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 loop.max_part=7 firmware_class.path=/vendor/firmware_mnt/image,/vendor/firmware iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1 printk.devkmsg=on clk_ignore_unused pd_ignore_unused regulator_ignore_unused androidboot.first_stage_console=2
 #BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_BOOT_HEADER_VERSION := 3
 
@@ -65,7 +82,13 @@ BOARD_CUSTOM_BOOTIMG := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 # Kernel modules
-TARGET_MODULE_ALIASES += wlan.ko:qca_cld3_wlan.ko
+A52SXQ_FIRST_STAGE_MODULES := $(strip $(shell cat $(COMMON_PATH)/kernel/modules.vendor_boot 2>/dev/null))
+A52SXQ_FIRST_STAGE_LOAD := $(strip $(shell cat $(COMMON_PATH)/kernel/modules.load.vendor_boot 2>/dev/null))
+BOOT_KERNEL_MODULES := $(A52SXQ_FIRST_STAGE_MODULES)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(A52SXQ_FIRST_STAGE_LOAD)
+RECOVERY_KERNEL_MODULES := $(A52SXQ_FIRST_STAGE_MODULES)
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(A52SXQ_FIRST_STAGE_LOAD)
+BOARD_VENDOR_KERNEL_MODULES_LOAD :=
 
 # Additional root folders
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs

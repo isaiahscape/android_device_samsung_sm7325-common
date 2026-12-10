@@ -48,7 +48,11 @@ PRODUCT_TARGET_VNDK_VERSION := 30
 AB_OTA_UPDATER := false
 
 # Kernel
-PRODUCT_ENABLE_UFFD_GC := false
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/kernel/modules.options:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.options \
+    $(LOCAL_PATH)/kernel/modules.blocklist:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.blocklist \
+    $(LOCAL_PATH)/kernel/modules.options:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.options \
+    $(LOCAL_PATH)/kernel/modules.blocklist:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.blocklist
 
 # Init files and fstab
 PRODUCT_PACKAGES += \
@@ -87,7 +91,6 @@ PRODUCT_PACKAGES += \
     init.qcom.sh \
     init.qti.kernel.sh \
     init.qti.media.sh \
-    vendor_modprobe.sh \
     init.qti.chg_policy.sh \
     init.qti.qcv.sh
 
