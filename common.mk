@@ -32,7 +32,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
+
+PRODUCT_PACKAGES += \
+    FrameworksResCommon \
+    SettingsLibOverlayCommon \
+    SettingsResCommon \
+    SystemUIResCommon \
+    WifiResCommon
 
 # VNDK
 PRODUCT_TARGET_VNDK_VERSION := 30
@@ -60,6 +68,7 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     init.vendor.onebinary.rc \
     vendor.samsung.rilchip.qcom.rc \
+    vendor.samsung.rild.rc \
     init.vendor.rilcommon.rc \
     init.vendor.sensors.rc \
     ueventd.qcom.rc \
@@ -100,10 +109,7 @@ PRODUCT_PACKAGES += \
     libqcompostprocbundle \
     libvolumelistener \
     libqti_vndfwk_detect.vendor:32 \
-    libsamsungSoundbooster_plus \
     SamsungDAP
-
-$(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsung/sm7325-common:lib_SoundBooster_ver1050)
 
 TARGET_EXCLUDES_AUDIOFX := true
 
@@ -348,8 +354,7 @@ PRODUCT_PACKAGES += \
     libwpa_client \
     wpa_cli \
     wpa_supplicant \
-    wpa_supplicant.conf \
-    WifiOverlay
+    wpa_supplicant.conf
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/icm.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/icm.conf \
