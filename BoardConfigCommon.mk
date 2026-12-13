@@ -47,20 +47,16 @@ TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := kryo385
 
 # Kernel
-TARGET_KERNEL_SOURCE := kernel/samsung/sm7325-6.12
-TARGET_KERNEL_CONFIG := gki_defconfig
-TARGET_KERNEL_CONFIG_EXT := $(COMMON_PATH)/kernel/a52sxq-release.config
-TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_SOURCE := kernel/samsung/sm7325
+TARGET_KERNEL_CONFIG := a52sxq_defconfig
 TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
-ifneq ($(wildcard prebuilts/rust-toolchain/linux-x86/1.82.0/bin/rustc),)
-TARGET_KERNEL_RUST_VERSION := 1.82.0
+ifneq ($(wildcard prebuilts/clang/host/linux-x86/clang-r536225),)
+TARGET_KERNEL_CLANG_VERSION := r536225
 endif
-TARGET_KERNEL_EXT_MODULE_ROOT := $(COMMON_PATH)/kernel
-TARGET_KERNEL_EXT_MODULES := a52sxq
-
-A52SXQ_ACK_BASE := $(shell sed -n 's/^ACK_BASE=$${ACK_BASE:-\([0-9a-f]*\)}$$/\1/p' $(TARGET_KERNEL_SOURCE)/build.sh 2>/dev/null)
-ifneq ($(A52SXQ_ACK_BASE),)
-TARGET_KERNEL_ADDITIONAL_FLAGS += LOCALVERSION=-g$(A52SXQ_ACK_BASE)
+ifneq ($(wildcard prebuilts/rust-toolchain/linux-x86/1.82.0.p2/bin/rustc),)
+TARGET_KERNEL_RUST_VERSION := 1.82.0.p2
+else ifneq ($(wildcard prebuilts/rust-toolchain/linux-x86/1.82.0/bin/rustc),)
+TARGET_KERNEL_RUST_VERSION := 1.82.0
 endif
 
 BOARD_CUSTOM_DTBIMG_MK := $(COMMON_PATH)/kernel/dtb.mk

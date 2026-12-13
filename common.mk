@@ -47,13 +47,6 @@ PRODUCT_TARGET_VNDK_VERSION := 30
 # No A/B
 AB_OTA_UPDATER := false
 
-# Kernel
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/kernel/modules.options:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.options \
-    $(LOCAL_PATH)/kernel/modules.blocklist:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.blocklist \
-    $(LOCAL_PATH)/kernel/modules.options:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.options \
-    $(LOCAL_PATH)/kernel/modules.blocklist:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.blocklist
-
 # Init files and fstab
 PRODUCT_PACKAGES += \
     fstab.ramplus \
