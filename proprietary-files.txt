@@ -47,35 +47,11 @@ vendor/lib64/libsnpe_wrapper.so
 
 # Audio
 vendor/etc/audio_tuning_mixer.txt
-vendor/lib/lib_SamsungRec_07010.so
-vendor/lib/lib_SoundAlive_SRC384_ver320.so
-vendor/lib/lib_soundaliveresampler.so
-vendor/lib/liba2dpoffload.so
 vendor/lib/libadm.so
-vendor/lib/libaudio_log_utils.so
-vendor/lib/libaudioconfigstore.so
-vendor/lib/libaudioparsers.so
-vendor/lib/libbatterylistener.so
-vendor/lib/libcirrusspkrprot.so
-vendor/lib/libcomprcapture.so
-vendor/lib/libdrc.so
-vendor/lib/libexthwplugin.so
-vendor/lib/libhdmiedid.so
-vendor/lib/libhdmipassthru.so
-vendor/lib/libhfp.so
 vendor/lib/libprofileparamstorage.so
-vendor/lib/libqtigef.so
-vendor/lib/librecordalive.so
-vendor/lib/libsamsungVoipResampler.so
 vendor/lib/libsecaudiocoreutils.so
-vendor/lib/libsecaudioinfo.so
-vendor/lib/libsndmonitor.so
 vendor/lib/libspatializerparamstorage.so
-vendor/lib/libspkrprot.so
-vendor/lib/libsurround_3mic_proc.so
 vendor/lib/spatializer-aidl-V1-cpp.so
-vendor/lib/vendor.qti.hardware.audiohalext@1.0.so
-vendor/lib64/libaudioconfigstore.so
 
 # Soundtrigger
 vendor/lib/hw/sound_trigger.primary.lahaina.so
