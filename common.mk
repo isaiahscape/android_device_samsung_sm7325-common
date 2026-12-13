@@ -236,6 +236,16 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_profiles_lahaina_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_lahaina_vendor.xml \
     $(LOCAL_PATH)/configs/media/media_profiles_yupik_iot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_yupik_iot.xml
 
+# NectarLink
+NECTARLINK_SERVICES_PATH ?= packages/apps/NectarlinkServices
+ifeq ($(wildcard $(NECTARLINK_SERVICES_PATH)/aosp/prebuilt/NectarlinkServices.apk),)
+$(error NectarLink APKs not staged, run $(NECTARLINK_SERVICES_PATH)/aosp/fetch-client-apk.sh --channel stable --with-service)
+endif
+
+PRODUCT_PACKAGES += \
+    Nectarlink \
+    NectarlinkServicesPrebuilt
+
 # NFC
 PRODUCT_PACKAGES += \
     libnfc-nci \
