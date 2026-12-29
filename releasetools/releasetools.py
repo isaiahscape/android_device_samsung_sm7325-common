@@ -45,6 +45,10 @@ def IncrementalOTA_VerifyBegin(info):
 
 def IncrementalOTA_InstallEnd(info):
   info.input_zip = info.target_zip
+  # vendor_boot and dtbo are always written, but the boot image only if it changed. Always write
+  # it too, as a custom kernel may not boot with the ROM's vendor_boot and dtbo.
+  if "boot.img" not in info.output_zip.namelist():
+    AddImage(info, "boot.img", "/dev/block/bootdevice/by-name/boot")
   OTA_InstallEnd(info)
   return
 
