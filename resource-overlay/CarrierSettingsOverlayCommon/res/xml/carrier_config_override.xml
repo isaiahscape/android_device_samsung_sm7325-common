@@ -10,6 +10,8 @@
          negotiation instead of releasing the call when no QoS report arrives. -->
     <int name="imsvoice.dedicated_bearer_wait_timer_millis_int" value="-1" />
     <boolean name="imsvoice.release_call_on_qos_lost_during_setup_bool" value="false" />
+    <!-- Likewise, don't downgrade video calls because no video QoS report arrives. -->
+    <boolean name="imsvt.check_local_resource_after_established_or_modified_bool" value="false" />
     <!-- Some carriers hide the 4G Calling switch. Show it so VoLTE can be turned off. -->
     <boolean name="hide_enhanced_4g_lte_bool" value="false" />
 </carrier_config>
