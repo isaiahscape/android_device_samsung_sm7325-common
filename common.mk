@@ -236,6 +236,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_profiles_lahaina_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_lahaina_vendor.xml \
     $(LOCAL_PATH)/configs/media/media_profiles_yupik_iot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_yupik_iot.xml
 
+# Media
+# The block model can't read some decoder buffers, which crashes mediaserver.
+$(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,true)
+
 # NectarLink
 NECTARLINK_SERVICES_PATH ?= packages/apps/NectarlinkServices
 ifeq ($(wildcard $(NECTARLINK_SERVICES_PATH)/aosp/prebuilt/NectarlinkServices.apk),)
