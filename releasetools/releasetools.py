@@ -18,6 +18,10 @@ import common
 import re
 
 def FullOTA_Assertions(info):
+  # backuptool.sh mounts system and product read-write after they are flashed and can copy
+  # addon.d files into them. Incremental OTAs only install on unmodified partitions. The build
+  # passes --backup=false for user builds, but ota_from_target_files ignores the value.
+  common.OPTIONS.backuptool = False
   OTA_Assertions(info, info.input_zip)
   return
 
@@ -26,7 +30,17 @@ def FullOTA_InstallEnd(info):
   return
 
 def IncrementalOTA_Assertions(info):
-  OTA_Assertions(info, info.input_zip)
+  OTA_Assertions(info, info.target_zip)
+  return
+
+def IncrementalOTA_VerifyBegin(info):
+  # Every build has the same (stock) fingerprint, and custom recoveries report their own, so
+  # checking it can only reject valid installs. The partitions are verified block by block.
+  info.script.AssertSomeFingerprint = lambda *fp: None
+
+  # Always ship the whole boot image instead of a patch, so that a modified one (custom
+  # kernel or root) doesn't prevent the update.
+  common.Difference.ComputePatch = lambda self: (None, None, None)
   return
 
 def IncrementalOTA_InstallEnd(info):
